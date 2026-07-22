@@ -42,7 +42,7 @@ The custom object-detection model (YOLO26n) was fine-tuned via transfer learning
 1. **Training** — [`H_ILS_CV_Training.ipynb`](./H_ILS_CV_Training.ipynb), run on Google Colab (T4 GPU). Augmentation was tuned for handheld, close-range household shots rather than generic photos (mild rotation, stronger brightness jitter, horizontal flip).
 2. **Evaluation** — tested on a held-out split never seen during training: **mAP50 = 0.771**, recall = 0.714.
 3. **Export** — `.pt` → OpenVINO IR (locally, via Ultralytics' export).
-4. **Compilation** — OpenVINO IR → RVC2 `.superblob` via [Luxonis Hub](https://hub.luxonis.com), the final artifact `OASv4_3.py` loads directly onto the OAK-D's VPU.
+4. **Compilation** — OpenVINO IR → RVC2 `.superblob` via [Luxonis Hub](https://hub.luxonis.com), the final artifact `OASv4.3.py` loads directly onto the OAK-D's VPU.
 
 Compiled model weights aren't committed to this repo (binary build artifacts bloat git history) — the current `.superblob` is hosted on [Hugging Face](https://huggingface.co/LeeRowland1996/hand-ils-yolo26n-rvc2/resolve/main/best.rvc2.tar.xz).
 
