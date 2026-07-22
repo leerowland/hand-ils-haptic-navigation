@@ -52,7 +52,11 @@ A recurring theme in this project: for an assistive device like this, **hyper-pe
 
 ## Current version
 
-**v4.3**, 4th hardware handle revision. Both modes are implemented and working: Find Mode guides a hand to a chosen object; Search Mode scans and identifies any known object in view.
+**Software:** OAS v4.3. Both modes are implemented and working: Find Mode guides a hand to a chosen object; Search Mode scans and identifies any known object in view.
+ 
+**Hardware — handle:** 4th revision, developed separately from the software versioning (see [Engineering highlights](#engineering-highlights) for why it took four iterations to solve vibration bleed-over).
+ 
+**Hardware — haptic system:** 2nd revision — moved from breadboard prototyping (drivers and multiplexer wired directly, taped to cardboard) to a custom PCB designed in EasyEDA, with everything soldered directly onto the board for a fully modular, swappable design.
 
 ## Next steps
 
