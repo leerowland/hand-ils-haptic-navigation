@@ -30,8 +30,6 @@ The system finds a target object, guides the user's hand toward it with directio
 
 ## Engineering highlights
 
-A few decisions worth calling out, beyond "train a model and wire up some motors":
-
 - **Threaded haptic controller with priority interrupts.** Haptic patterns run on a dedicated background thread so multi-second patterns (e.g. the arrival cue) never block the camera/vision loop. Most cues are best-effort (dropped if the actuator's busy — a missed buzz beats a backlog of stale ones), but the "arrived" cue can pre-empt anything currently playing, since it should never be delayed.
 - **Distance-adaptive centring tolerance.** Rather than a fixed "on target" pixel box, the tolerance linearly interpolates between a tight box up close and a looser one far away — forgiving when there's plenty of room to correct course, precise right before arrival.
 - **Depth decoupled from direction.** Bounding-box detections stay reliable at greater distances than the depth sensor's readings do, so arrival distance (depth) and directional guidance (pixel-space) are handled independently rather than gating one on the other.
